@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ambrósia - Encontrar Cuidadores</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Montserrat', sans-serif; }
+        body { background-color: #F4F9F6; display: flex; height: 100vh; overflow: hidden; }
+
+        /* --- SIDEBAR (Mesma do Idoso) --- */
+        .sidebar { width: 260px; background-color: #113529; color: white; display: flex; flex-direction: column; padding: 20px; }
+        .logo-area { display: flex; align-items: center; gap: 10px; margin-bottom: 40px; padding-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+        .logo-img { width: 40px; }
+        .marca { font-family: 'DM Serif Display', serif; font-size: 22px; }
+        .menu-links { display: flex; flex-direction: column; gap: 10px; flex: 1; }
+        .menu-item { display: flex; align-items: center; gap: 15px; padding: 15px; text-decoration: none; color: #C1E8D6; border-radius: 10px; transition: 0.3s; font-weight: 500; }
+        .menu-item:hover, .menu-item.ativo { background-color: #2E5748; color: white; }
+        .btn-sair { margin-top: auto; color: #FF8888; }
+
+        /* --- CONTEÚDO PRINCIPAL --- */
+        .main-content { flex: 1; padding: 40px; overflow-y: auto; }
+
+        header { margin-bottom: 30px; }
+        h1 { color: #113529; font-family: 'DM Serif Display', serif; font-size: 32px; }
+        .subtitulo { color: #666; margin-top: 5px; }
+
+        /* BARRA DE PESQUISA E FILTROS */
+        .search-bar {
+            background: white;
+            padding: 15px;
+            border-radius: 15px;
+            display: flex;
+            gap: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+            align-items: center;
+        }
+
+        .input-group { flex: 1; display: flex; flex-direction: column; gap: 5px; }
+        .input-group label { font-size: 12px; font-weight: bold; color: #113529; text-transform: uppercase; }
+        .input-group input, .input-group select { border: none; outline: none; font-size: 16px; color: #333; width: 100%; background: transparent; }
+        
+        .btn-buscar {
+            background-color: #113529;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            border: none;
+            cursor: pointer;
+            font-size: 18px;
+            transition: 0.2s;
+        }
+        .btn-buscar:hover { background-color: #0d2920; transform: scale(1.05); }
+
+        /* GRID DE CARDS */
+        .grid-cuidadores {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .card-cuidador {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-cuidador:hover { transform: translateY(-5px); }
+
+        .card-header {
+            height: 100px;
+            background-color: #C1E8D6;
+            position: relative;
+        }
+
+        .foto-perfil {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background-color: #ddd;
+            border: 4px solid white;
+            position: absolute;
+            bottom: -40px;
+            left: 20px;
+            object-fit: cover;
+        }
+
+        .card-body {
+            padding: 50px 20px 20px 20px; /* Padding top maior por causa da foto */
+            flex: 1;
+        }
+
+        .nome-cuidador { font-size: 18px; font-weight: bold; color: #113529; margin-bottom: 5px; }
+        .especialidade { font-size: 13px; color: #666; display: block; margin-bottom: 10px; }
+        
+        .rating { color: #FFD700; font-size: 14px; margin-bottom: 15px; }
+        .rating span { color: #aaa; font-size: 12px; margin-left: 5px; }
+
+        .tags-container { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 20px; }
+        .tag { font-size: 11px; background: #F4F9F6; padding: 4px 10px; border-radius: 10px; color: #113529; font-weight: 600; }
+
+        .card-footer {
+            padding: 20px;
+            border-top: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .preco { font-weight: bold; color: #113529; font-size: 18px; }
+        .preco small { font-size: 12px; font-weight: 400; color: #666; }
+
+        .btn-ver {
+            text-decoration: none;
+            color: #113529;
+            font-weight: bold;
+            font-size: 14px;
+            border: 1px solid #113529;
+            padding: 8px 15px;
+            border-radius: 20px;
+            transition: 0.2s;
+        }
+        .btn-ver:hover { background-color: #113529; color: white; }
+
+        @media (max-width: 800px) {
+            body { flex-direction: column; overflow: auto; }
+            .sidebar { width: 100%; height: auto; flex-direction: row; justify-content: space-between; padding: 10px 20px; }
+            .menu-links { display: none; }
+            .search-bar { flex-direction: column; align-items: stretch; gap: 15px; }
+            .btn-buscar { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="sidebar">
+        <div class="logo-area">
+            <img src="ambrosia-logo.png.png" alt="Logo" class="logo-img">
+            <span class="marca">AMBROSIA</span>
+        </div>
+        <div class="menu-links">
+            <a href="tarefas-idoso.html" class="menu-item"><i class="fa-solid fa-list-check"></i> Rotina</a>
+            <a href="#" class="menu-item ativo"><i class="fa-solid fa-magnifying-glass"></i> Encontrar Profissional</a>
+            <a href="#" class="menu-item"><i class="fa-regular fa-credit-card"></i> Pagamentos</a>
+            <a href="index.html" class="menu-item btn-sair"><i class="fa-solid fa-right-from-bracket"></i> Sair</a>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <header>
+            <h1>Encontre o cuidador ideal</h1>
+            <p class="subtitulo">Profissionais qualificados e avaliados para sua tranquilidade.</p>
+        </header>
+
+        <div class="search-bar">
+            <div class="input-group">
+                <label>Localização</label>
+                <input type="text" placeholder="Bairro ou Cidade">
+            </div>
+            <div style="width: 1px; background: #ddd; height: 30px;"></div>
+            <div class="input-group">
+                <label>Especialidade</label>
+                <select>
+                    <option>Todos</option>
+                    <option>Enfermagem</option>
+                    <option>Acompanhante</option>
+                    <option>Fisioterapia</option>
+                </select>
+            </div>
+            <div style="width: 1px; background: #ddd; height: 30px;"></div>
+            <div class="input-group">
+                <label>Data</label>
+                <input type="date">
+            </div>
+            <button class="btn-buscar"><i class="fa-solid fa-magnifying-glass"></i></button>
+        </div>
+
+        <div class="grid-cuidadores">
+
+            <div class="card-cuidador">
+                <div class="card-header">
+                    <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Ana" class="foto-perfil">
+                </div>
+                <div class="card-body">
+                    <h3 class="nome-cuidador">Ana Souza</h3>
+                    <span class="especialidade">Técnica em Enfermagem</span>
+                    <div class="rating">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star-half-stroke"></i>
+                        <span>(4.8)</span>
+                    </div>
+                    <div class="tags-container">
+                        <span class="tag">Aplicação de Injeção</span>
+                        <span class="tag">Banho</span>
+                        <span class="tag">Curativos</span>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <div class="preco">R$ 60<small>/hora</small></div>
+                    <a href="#" class="btn-ver">Ver Perfil</a>
+                </div>
+            </div>
+
+            <div class="card-cuidador">
+                <div class="card-header">
+                    <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Pedro" class="foto-perfil">
+                </div>
+                <div class="card-body">
+                    <h3 class="nome-cuidador">Pedro Santos</h3>
+                    <span class="especialidade">Cuidador & Acompanhante</span>
+                    <div class="rating">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-regular fa-star"></i>
+                        <span>(4.0)</span>
+                    </div>
+                    <div class="tags-container">
+                        <span class="tag">Carteira de Motorista</span>
+                        <span class="tag">Cozinha</span>
+                        <span class="tag">Passeios</span>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <div class="preco">R$ 45<small>/hora</small></div>
+                    <a href="#" class="btn-ver">Ver Perfil</a>
+                </div>
+            </div>
+
+            <div class="card-cuidador">
+                <div class="card-header">
+                    <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Mariana" class="foto-perfil">
+                </div>
+                <div class="card-body">
+                    <h3 class="nome-cuidador">Mariana Oliveira</h3>
+                    <span class="especialidade">Fisioterapeuta Gerontológica</span>
+                    <div class="rating">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <span>(5.0)</span>
+                    </div>
+                    <div class="tags-container">
+                        <span class="tag">Reabilitação</span>
+                        <span class="tag">Exercícios</span>
+                        <span class="tag">Pós-operatório</span>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <div class="preco">R$ 120<small>/hora</small></div>
+                    <a href="#" class="btn-ver">Ver Perfil</a>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+</body>
+</html>

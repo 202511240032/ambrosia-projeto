@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ambrósia - Cuidado e Conexão</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- RESET E GERAL --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        body {
+            background-color: #E8F6F0; /* Fundo bem clarinho */
+            color: #113529;
+            overflow-x: hidden;
+        }
+
+        /* --- CABEÇALHO (NAVBAR) --- */
+        header {
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: transparent;
+            position: absolute;
+            width: 100%;
+            top: 0;
+            z-index: 10;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-img {
+            height: 45px;
+            width: auto;
+        }
+
+        .marca {
+            font-family: 'DM Serif Display', serif;
+            font-size: 24px;
+            color: #113529;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .link-nav {
+            text-decoration: none;
+            color: #113529;
+            font-weight: 600;
+            font-size: 16px;
+            transition: color 0.2s;
+        }
+        
+        .link-nav:hover {
+            color: #5A8F7B;
+        }
+
+        /* Botão de Cadastro no Menu */
+        .btn-nav-cadastro {
+            background-color: #113529;
+            color: white;
+            padding: 10px 25px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: transform 0.2s, background-color 0.2s;
+        }
+
+        .btn-nav-cadastro:hover {
+            background-color: #0d2920;
+            transform: scale(1.05);
+        }
+
+        /* --- HERO SECTION (Área Principal) --- */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 100vh;
+            padding: 0 50px;
+            padding-top: 80px; /* Espaço para o header não cobrir */
+        }
+
+        .hero-texto {
+            flex: 1;
+            padding-right: 50px;
+            max-width: 600px;
+        }
+
+        h1 {
+            font-family: 'DM Serif Display', serif;
+            font-size: 56px;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            color: #113529;
+        }
+
+        .destaque-verde {
+            color: #5A8F7B;
+        }
+
+        p {
+            font-size: 18px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            color: #444;
+        }
+
+        /* Botão Principal Grande */
+        .btn-grande {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background-color: #113529;
+            color: white;
+            padding: 18px 40px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 700;
+            box-shadow: 0 5px 15px rgba(17, 53, 41, 0.2);
+            transition: transform 0.2s, background-color 0.2s;
+        }
+
+        .btn-grande:hover {
+            transform: translateY(-3px);
+            background-color: #0d2920;
+        }
+
+        /* Imagem da Hero */
+        .hero-imagem {
+            flex: 1.2;
+            display: flex;
+            justify-content: center;
+            position: relative;
+        }
+
+        .img-hero-principal {
+            width: 90%;
+            max-width: 650px;
+            height: auto;
+            border-radius: 200px 200px 20px 20px; /* Formato arco */
+            /* Se quiser adicionar uma borda ou sombra */
+            /* box-shadow: 20px 20px 0px #C1E8D6; */
+        }
+
+        /* Elementos Decorativos */
+        .bolinha {
+            position: absolute;
+            border-radius: 50%;
+            z-index: -1;
+        }
+        .bolinha-1 {
+            width: 300px;
+            height: 300px;
+            background-color: #C1E8D6;
+            top: -50px;
+            right: 50px;
+            opacity: 0.5;
+        }
+        .bolinha-2 {
+            width: 150px;
+            height: 150px;
+            background-color: #5A8F7B;
+            bottom: 20px;
+            left: 50px;
+            opacity: 0.2;
+        }
+
+        /* Responsividade */
+        @media (max-width: 900px) {
+            .hero {
+                flex-direction: column-reverse;
+                justify-content: center;
+                text-align: center;
+                padding: 100px 20px 50px 20px;
+            }
+
+            .hero-texto {
+                padding-right: 0;
+                margin-top: 40px;
+            }
+
+            h1 { font-size: 40px; }
+
+            header {
+                padding: 15px 20px;
+            }
+            nav { gap: 15px; }
+            .link-nav { font-size: 14px; }
+            
+            .img-hero-principal {
+                width: 80%;
+                border-radius: 20px; /* Simplifica a borda no mobile */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-container">
+            <img src="ambrosia-logo.png.png" alt="Logo Ambrósia" class="logo-img">
+            <span class="marca">AMBROSIA</span>
+        </div>
+
+       <nav>
+    <a href="quem-somos.html" class="link-nav">Quem somos?</a>
+    
+    <a href="login.html" class="link-nav">Entrar</a>
+    <a href="escolha-cadastro.html" class="btn-nav-cadastro">Cadastre-se</a>
+</nav>
+    </header>
+
+    <section class="hero">
+        
+        <div class="hero-texto">
+            <h1>Cuidado com amor,<br> <span class="destaque-verde">conexão</span> que transforma.</h1>
+            <p>
+                A plataforma completa para conectar cuidadores dedicados a famílias que buscam 
+                o melhor para seus entes queridos. Segurança, carinho e profissionalismo em um só lugar.
+            </p>
+
+            <a href="escolha-cadastro.html" class="btn-grande">
+                Quero me cadastrar <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+
+        <div class="hero-imagem">
+            <div class="bolinha bolinha-1"></div>
+            <div class="bolinha bolinha-2"></div>
+
+            <img src="ilustracao-familia.png.jpeg" alt="Cuidadora com Idoso" class="img-hero-principal">
+        </div>
+
+    </section>
+
+</body>
+</html>

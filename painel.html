@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel do Cuidador - Ambrósia</title>
+    
+    <link rel="stylesheet" href="style.css">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="container painel-container">
+        
+        <div class="cabecalho-painel">
+            <h2>Olá, Cuidador(a)! 👋</h2>
+            <a href="index.html" class="btn-sair">
+                <i class="fa-solid fa-power-off"></i> Sair
+            </a>
+        </div>
+        
+        <p>Aqui estão as tarefas do dia.</p>
+
+        <div class="adicionar-tarefa">
+            <input type="text" id="inputTarefa" placeholder="Ex: Dar remédio de pressão...">
+            <button onclick="adicionarTarefa()" class="btn-add">+</button>
+        </div>
+
+        <ul id="lista-tarefas" class="lista-estilizada">
+            
+            <li class="tarefa-item">
+                <span><i class="fa-solid fa-pills"></i> Tomar Vitamina C</span>
+                <button class="btn-check" onclick="this.parentElement.style.display='none'">✔</button>
+            </li>
+
+            <li class="tarefa-item">
+                <span><i class="fa-solid fa-glass-water"></i> Beber Água</span>
+                <button class="btn-check" onclick="this.parentElement.style.display='none'">✔</button>
+            </li>
+
+        </ul>
+
+        <hr>
+
+        <div class="menu-rapido">
+            <button class="btn btn-secondary" onclick="alert('Relatório Mensal: Tudo ok com a pressão.')">
+                <i class="fa-solid fa-file-medical"></i> Relatórios
+            </button>
+            <button class="btn btn-secondary" onclick="alert('Lista de Compras: Faltam luvas e álcool.')">
+                <i class="fa-solid fa-basket-shopping"></i> Necessidades
+            </button>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

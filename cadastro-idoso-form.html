@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ambrósia - Cadastro Idoso</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Montserrat', sans-serif; }
+        
+        body {
+            background-color: #C1E8D6; /* Fundo Verde Claro */
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container-cadastro {
+            background-color: white;
+            width: 100%;
+            max-width: 900px;
+            border-radius: 20px;
+            overflow: hidden;
+            display: flex;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        /* Botão Fechar (X) - Volta para a Escolha */
+        .btn-fechar {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            color: #113529;
+            font-size: 24px;
+            text-decoration: none;
+            z-index: 10;
+            transition: transform 0.2s;
+        }
+        .btn-fechar:hover { transform: scale(1.1); }
+
+        /* Lado Esquerdo (Decorativo) */
+        .lado-decorativo {
+            flex: 1;
+            background-color: #113529; /* Verde Escuro */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+            color: white;
+            text-align: center;
+        }
+
+        .lado-decorativo h2 {
+            font-family: 'DM Serif Display', serif;
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+        
+        .lado-decorativo p {
+            font-size: 14px;
+            line-height: 1.6;
+            opacity: 0.9;
+        }
+
+        .icone-grande {
+            font-size: 80px;
+            margin-bottom: 20px;
+            color: #8BBDA8;
+        }
+
+        /* Lado Direito (Formulário) */
+        .lado-form {
+            flex: 1.5;
+            padding: 50px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            overflow-y: auto;
+            max-height: 90vh; /* Permite rolar se a tela for pequena */
+        }
+
+        h1 {
+            color: #113529;
+            font-family: 'DM Serif Display', serif;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .campo-grupo {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        label {
+            font-weight: 600;
+            color: #113529;
+            font-size: 14px;
+        }
+
+        input, textarea, select {
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+            background-color: #F9F9F9;
+            transition: border-color 0.2s;
+        }
+
+        input:focus {
+            border-color: #113529;
+            background-color: #fff;
+        }
+
+        .btn-finalizar {
+            background-color: #113529;
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: 0.3s;
+        }
+
+        .btn-finalizar:hover {
+            background-color: #0d2920;
+            transform: scale(1.02);
+        }
+
+        /* Responsividade para celular */
+        @media (max-width: 768px) {
+            .container-cadastro { flex-direction: column; }
+            .lado-decorativo { display: none; /* Esconde a parte verde escura no celular */ }
+            .lado-form { padding: 30px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container-cadastro">
+        
+        <a href="escolha-cadastro.html" class="btn-fechar"><i class="fa-solid fa-xmark"></i></a>
+
+        <div class="lado-decorativo">
+            <i class="fa-solid fa-person-cane icone-grande"></i>
+            <h2>Bem-vindo</h2>
+            <p>
+                Cadastre-se para encontrar cuidadores de confiança e gerenciar suas necessidades de saúde e bem-estar.
+            </p>
+        </div>
+
+        <div class="lado-form">
+            <h1>Cadastro do Idoso</h1>
+            
+            <div class="campo-grupo">
+                <label for="nome">Nome Completo</label>
+                <input type="text" id="nome" placeholder="Ex: Maria da Silva">
+            </div>
+
+            <div class="campo-grupo">
+                <label for="nascimento">Data de Nascimento</label>
+                <input type="date" id="nascimento">
+            </div>
+
+            <div class="campo-grupo">
+                <label for="endereco">Endereço Completo</label>
+                <input type="text" id="endereco" placeholder="Rua, Número, Bairro, Cidade">
+            </div>
+
+            <div class="campo-grupo">
+                <label for="telefone">Telefone para Contato</label>
+                <input type="tel" id="telefone" placeholder="(XX) 99999-9999">
+            </div>
+
+            <div class="campo-grupo">
+                <label for="email">Email (Login)</label>
+                <input type="email" id="email" placeholder="seuemail@exemplo.com">
+            </div>
+
+            <div class="campo-grupo">
+                <label for="senha">Crie uma Senha</label>
+                <input type="password" id="senha" placeholder="******">
+            </div>
+
+            <div class="campo-grupo">
+                <label for="confirma_senha">Confirmar Senha</label>
+                <input type="password" id="confirma_senha" placeholder="******">
+            </div>
+
+            <button class="btn-finalizar" onclick="alert('Cadastro realizado com sucesso! Faça seu login.'); window.location.href='login.html'">
+                Finalizar Cadastro
+            </button>
+        </div>
+
+    </div>
+
+</body>
+</html>

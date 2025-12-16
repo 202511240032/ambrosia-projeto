@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ambrósia - Escolha seu Perfil</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- RESET E GERAL --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        body {
+            background-color: #C1E8D6; /* Verde Fundo Claro */
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        /* Botão de Fechar (X) no topo */
+        .btn-fechar {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            color: #113529;
+            font-size: 24px;
+            text-decoration: none;
+            opacity: 0.7;
+            transition: opacity 0.2s;
+        }
+        .btn-fechar:hover { opacity: 1; }
+
+        /* Título Principal */
+        .titulo {
+            font-family: 'DM Serif Display', serif;
+            font-size: 36px;
+            color: #052e22;
+            margin-bottom: 60px;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        /* Container das Opções */
+        .container-opcoes {
+            display: flex;
+            gap: 100px;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Cada Opção (Cuidador ou Idoso) */
+        .opcao {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            group:
+            cursor pointer;
+        }
+
+        .icone-circulo {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            /* Fundo branco translúcido para destacar o ícone */
+            background-color: rgba(255, 255, 255, 0.3); 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: transform 0.3s, background-color 0.3s;
+            color: #052e22; /* Cor do ícone */
+            font-size: 70px; /* Tamanho do ícone */
+            margin-bottom: 20px;
+        }
+
+        /* Efeito ao passar o mouse */
+        .opcao:hover .icone-circulo {
+            transform: scale(1.1);
+            background-color: #113529; /* Fundo fica escuro */
+            color: white; /* Ícone fica branco */
+        }
+
+        .legenda {
+            font-weight: 700;
+            font-size: 20px;
+            color: #052e22;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Responsividade */
+        @media (max-width: 700px) {
+            .container-opcoes {
+                gap: 50px;
+                flex-direction: column;
+            }
+            .titulo {
+                font-size: 28px;
+                margin-bottom: 40px;
+            }
+            .icone-circulo {
+                width: 120px;
+                height: 120px;
+                font-size: 50px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <a href="login.html" class="btn-fechar"><i class="fa-solid fa-xmark"></i></a>
+
+    <h1 class="titulo">Como deseja fazer seu cadastro?</h1>
+
+    <div class="container-opcoes">
+        
+        <a href="cadastro-cuidador.html" class="opcao">
+            <div class="icone-circulo">
+                <i class="fa-solid fa-user-nurse"></i>
+            </div>
+            <span class="legenda">Sou cuidador</span>
+        </a>
+
+        <a href="cadastro-idoso-form.html" class="opcao">
+            <div class="icone-circulo">
+                <i class="fa-solid fa-person-cane"></i>
+            </div>
+            <span class="legenda">Preciso de cuidado</span>
+        </a>
+
+    </div>
+
+</body>
+</html>

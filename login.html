@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ambrósia - Login</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Montserrat', sans-serif; }
+        body { background-color: #113529; height: 100vh; display: flex; justify-content: center; align-items: center; padding: 20px; }
+        .login-card { background-color: #F4F9F6; padding: 50px; border-radius: 20px; width: 100%; max-width: 450px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+        h1 { font-family: 'DM Serif Display', serif; color: #113529; font-size: 32px; margin-bottom: 30px; }
+        .input-group { text-align: left; margin-bottom: 20px; }
+        label { display: block; font-size: 14px; font-weight: 600; color: #113529; margin-bottom: 5px; }
+        input { width: 100%; padding: 15px; border: 1px solid #ddd; border-radius: 10px; font-size: 16px; outline: none; }
+        .btn-entrar { width: 100%; padding: 15px; background-color: #113529; color: white; border: none; border-radius: 10px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 10px; transition: 0.3s; }
+        .btn-entrar:hover { background-color: #0d2920; }
+        .aviso-teste { margin-top: 15px; font-size: 12px; color: #666; background: #e8f0eb; padding: 10px; border-radius: 8px; }
+        .btn-criar { display: inline-block; text-decoration: none; color: #113529; font-weight: bold; border: 2px solid #113529; padding: 12px 30px; border-radius: 30px; margin-top: 20px;}
+    </style>
+</head>
+<body>
+
+    <div class="login-card">
+        <div style="font-family: 'DM Serif Display'; font-size: 40px; color: #113529; margin-bottom: 10px;">A</div>
+        
+        <h1>Bem-vindo</h1>
+
+        <form onsubmit="realizarLogin(event)">
+            <div class="input-group">
+                <label>E-mail</label>
+                <input type="email" id="email" placeholder="seu@email.com" required>
+            </div>
+            <div class="input-group">
+                <label>Senha</label>
+                <input type="password" placeholder="********" required>
+            </div>
+            <button type="submit" class="btn-entrar">Entrar</button>
+        </form>
+
+        <a href="escolha-cadastro.html" class="btn-criar">Criar Cadastro</a>
+
+        <div class="aviso-teste">
+            <strong>Para testar:</strong><br>
+            Família: <code>idoso@teste.com</code><br>
+            Cuidador: <code>cuidador@teste.com</code>
+        </div>
+    </div>
+
+    <script>
+        function realizarLogin(event) {
+            event.preventDefault(); 
+            var email = document.getElementById('email').value;
+            
+            if (email.includes('idoso') || email.includes('familia')) {
+                // Vai para a tela da família
+                window.location.href = "tarefas-idoso.html";
+            } else if (email.includes('cuidador')) {
+                // AGORA VAI PARA A HOME DO CUIDADOR
+                window.location.href = "home-cuidador.html";
+            } else {
+                alert("Para testar, use 'idoso@teste.com' ou 'cuidador@teste.com'");
+            }
+        }
+    </script>
+</body>
+</html>

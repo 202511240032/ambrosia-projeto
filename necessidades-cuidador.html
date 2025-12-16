@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Ambrósia - Necessidades</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* CSS BASE (Mesmo dos outros) */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Montserrat', sans-serif; }
+        body { background-color: #F4F9F6; display: flex; height: 100vh; overflow: hidden; }
+        .sidebar { width: 250px; background-color: #113529; color: white; display: flex; flex-direction: column; padding: 20px; }
+        .menu-links { display: flex; flex-direction: column; gap: 10px; flex: 1; }
+        .menu-item { display: flex; align-items: center; gap: 15px; padding: 15px; text-decoration: none; color: #C1E8D6; border-radius: 10px; transition: 0.3s; font-weight: 500; }
+        .menu-item:hover, .menu-item.ativo { background-color: #2E5748; color: white; }
+        .main-content { flex: 1; padding: 40px; overflow-y: auto; }
+
+        /* LISTA DE COMPRAS */
+        .input-compra {
+            display: flex; gap: 10px; margin-bottom: 30px;
+        }
+        .input-compra input { flex: 1; padding: 15px; border-radius: 10px; border: 1px solid #ddd; }
+        .btn-add { background: #113529; color: white; border: none; padding: 0 25px; border-radius: 10px; cursor: pointer; font-weight: bold;}
+        
+        .lista-itens { display: flex; flex-direction: column; gap: 10px; }
+        .item-compra {
+            background: white; padding: 15px; border-radius: 10px; display: flex; justify-content: space-between; align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        .tag-baixa { color: #D65A5A; background: #FFECEC; padding: 4px 10px; border-radius: 15px; font-size: 11px; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <nav class="sidebar">
+        <div style="margin-bottom: 40px; color: white; font-family: 'DM Serif Display'; font-size: 22px;">AMBROSIA</div>
+        <div class="menu-links">
+            <a href="home-cuidador.html" class="menu-item"><i class="fa-solid fa-house"></i> Início</a>
+            <a href="tarefas-cuidador.html" class="menu-item"><i class="fa-solid fa-clipboard-check"></i> Tarefas</a>
+            <a href="relatorios-cuidador.html" class="menu-item"><i class="fa-solid fa-chart-pie"></i> Relatórios</a>
+            <a href="necessidades-cuidador.html" class="menu-item ativo"><i class="fa-solid fa-basket-shopping"></i> Necessidades</a>
+            <a href="index.html" class="menu-item" style="margin-top: auto; color: #ff8888;">Sair</a>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <h1 style="color: #113529; font-family: 'DM Serif Display'; margin-bottom: 10px;">Lista de Necessidades</h1>
+        <p style="color: #666; margin-bottom: 30px;">Itens que estão acabando ou precisam ser comprados pela família.</p>
+
+        <div class="input-compra">
+            <input type="text" placeholder="Ex: Fraldas Geriátricas M">
+            <button class="btn-add">Adicionar</button>
+        </div>
+
+        <div class="lista-itens">
+            <div class="item-compra">
+                <span><i class="fa-solid fa-pills" style="color:#888; margin-right: 10px;"></i> Losartana 50mg</span>
+                <span class="tag-baixa">Acabando</span>
+            </div>
+            <div class="item-compra">
+                <span><i class="fa-solid fa-box-open" style="color:#888; margin-right: 10px;"></i> Luvas de Procedimento P</span>
+                <span style="color: #888; font-size: 12px;">Solicitado hoje</span>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

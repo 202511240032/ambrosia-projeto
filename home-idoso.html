@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ambrósia - Painel da Família</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* CSS PADRÃO */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Montserrat', sans-serif; }
+        body { background-color: #F4F9F6; display: flex; height: 100vh; overflow: hidden; }
+        
+        /* SIDEBAR (Barra Lateral) */
+        .sidebar { width: 260px; background-color: #113529; color: white; display: flex; flex-direction: column; padding: 20px; flex-shrink: 0; }
+        .logo-area { display: flex; align-items: center; gap: 10px; margin-bottom: 40px; padding-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+        .logo-img { width: 40px; }
+        .marca { font-family: 'DM Serif Display', serif; font-size: 22px; }
+        .menu-links { display: flex; flex-direction: column; gap: 10px; flex: 1; }
+        .menu-item { display: flex; align-items: center; gap: 15px; padding: 15px; text-decoration: none; color: #C1E8D6; border-radius: 10px; transition: 0.3s; font-weight: 500; }
+        .menu-item:hover, .menu-item.ativo { background-color: #2E5748; color: white; }
+        .btn-sair { margin-top: auto; color: #FF8888; }
+
+        /* CONTEÚDO PRINCIPAL */
+        .main-content { flex: 1; padding: 40px; overflow-y: auto; }
+
+        /* CARDS DE STATUS */
+        .status-card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .status-info h2 { font-family: 'DM Serif Display', serif; color: #113529; font-size: 28px; }
+        .status-badge {
+            background-color: #E8F6F0; color: #2E7D63; padding: 10px 20px;
+            border-radius: 30px; font-weight: bold; display: flex; align-items: center; gap: 10px;
+        }
+
+        /* GRID DE ATALHOS */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+        .card-dash {
+            background: white; padding: 25px; border-radius: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05); text-align: center;
+            text-decoration: none; color: #333; transition: 0.3s;
+        }
+        .card-dash:hover { transform: translateY(-5px); }
+        .icon-circle {
+            width: 60px; height: 60px; border-radius: 50%; background: #F4F9F6; color: #113529;
+            display: flex; align-items: center; justify-content: center; font-size: 24px; margin: 0 auto 15px;
+        }
+
+        @media (max-width: 800px) {
+            body { flex-direction: column; overflow: auto; }
+            .sidebar { width: 100%; height: auto; flex-direction: row; justify-content: space-between; padding: 15px; }
+            .menu-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="sidebar">
+        <div class="logo-area">
+            <img src="ambrosia-logo.png.png" alt="Logo" class="logo-img">
+            <span class="marca">AMBROSIA</span>
+        </div>
+        <div class="menu-links">
+            <a href="home-idoso.html" class="menu-item ativo"><i class="fa-solid fa-house"></i> Visão Geral</a>
+            <a href="tarefas-idoso.html" class="menu-item"><i class="fa-solid fa-calendar-check"></i> Gerenciar Rotina</a>
+            <a href="relatorios-idoso.html" class="menu-item"><i class="fa-solid fa-chart-pie"></i> Relatórios</a>
+            <a href="necessidades-idoso.html" class="menu-item"><i class="fa-solid fa-basket-shopping"></i> Compras</a>
+            <a href="buscar-cuidadores.html" class="menu-item"><i class="fa-solid fa-magnifying-glass"></i> Encontrar Pro</a>
+            <a href="index.html" class="menu-item btn-sair"><i class="fa-solid fa-right-from-bracket"></i> Sair</a>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="status-card">
+            <div class="status-info">
+                <h2>Olá, Maria!</h2>
+                <p style="color: #666; margin-top: 5px;">Monitorando: <strong>Sr. João</strong></p>
+            </div>
+            <div class="status-badge">
+                <i class="fa-solid fa-heart-pulse"></i> Tudo tranquilo hoje
+            </div>
+        </div>
+
+        <h3 style="color: #113529; margin-bottom: 20px;">Resumo do Dia</h3>
+        
+        <div class="dashboard-grid">
+            <a href="relatorios-idoso.html" class="card-dash">
+                <div class="icon-circle"><i class="fa-solid fa-check"></i></div>
+                <h4 style="margin-bottom: 5px;">3 Atividades</h4>
+                <p style="font-size: 13px; color: #666;">Realizadas pelo cuidador</p>
+            </a>
+
+            <a href="necessidades-idoso.html" class="card-dash">
+                <div class="icon-circle" style="background-color: #FFF8E1; color: #F59E0B;">
+                    <i class="fa-solid fa-basket-shopping"></i>
+                </div>
+                <h4 style="margin-bottom: 5px;">2 Itens</h4>
+                <p style="font-size: 13px; color: #666;">Solicitados para compra</p>
+            </a>
+
+            <a href="tarefas-idoso.html" class="card-dash">
+                <div class="icon-circle" style="background-color: #E0E7FF; color: #4F46E5;">
+                    <i class="fa-solid fa-calendar-days"></i>
+                </div>
+                <h4 style="margin-bottom: 5px;">Agenda</h4>
+                <p style="font-size: 13px; color: #666;">Ver próximos horários</p>
+            </a>
+        </div>
+
+        <h3 style="color: #113529; margin: 30px 0 20px;">Atualizações Recentes</h3>
+        <div style="background: white; padding: 20px; border-radius: 15px; border-left: 5px solid #2E7D63; display: flex; gap: 15px;">
+            <i class="fa-solid fa-user-nurse" style="font-size: 20px; color: #2E7D63;"></i>
+            <div>
+                <strong style="color: #113529;">Cuidadora Ana finalizou o plantão</strong>
+                <p style="font-size: 13px; color: #666;">"O dia foi ótimo, Sr. João se alimentou bem."</p>
+            </div>
+        </div>
+
+    </main>
+</body>
+</html>

@@ -1,0 +1,96 @@
+/* --- INITIAL FABRIC STYLES (INDEX) --- */
+
+/* Força o fundo verde na página inicial */
+body.fundo-inicio {
+    background-color: #C1E8D6; /* O Verde Menta exato da sua referência */
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container-inicio {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    width: 100%;
+    max-width: 600px;
+}
+
+/* --- LOGO --- */
+.icone-logo {
+    font-size: 90px;
+    color: #113529; /* Verde Escuro */
+    margin-bottom: 10px;
+}
+
+.logo-area h1 {
+    font-size: 42px;
+    margin: 5px 0;
+    color: #113529;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 800;
+}
+
+.subtitulo {
+    font-size: 16px;
+    font-weight: bold;
+    color: #113529;
+    margin-top: 0;
+}
+
+/* --- BOTÕES --- */
+.botoes-inicio {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    width: 100%;
+    margin-top: 20px;
+}
+
+/* 1. Botão "Quem Somos" (Verde Escuro e Pequeno) */
+.btn-quem-somos {
+    background-color: #3C6E5A; /* Verde Escuro */
+    color: white;
+    border: none;
+    padding: 8px 30px;
+    border-radius: 50px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    margin-bottom: 10px; /* Espaço extra antes dos outros botões */
+    transition: transform 0.2s;
+}
+
+.btn-quem-somos:hover {
+    transform: scale(1.05);
+    background-color: #2b5041;
+}
+
+/* 2. Botões Login/Cadastro (Brancos e Largos) */
+.btn-branco {
+    background-color: #ffffff;
+    color: #113529; /* Texto verde escuro */
+    text-decoration: none;
+    padding: 15px 0;
+    width: 250px; /* Largura fixa para ficarem iguais */
+    border-radius: 50px;
+    font-size: 16px;
+    font-weight: bold;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    display: block; /* Garante que fiquem um embaixo do outro */
+    transition: transform 0.2s;
+}
+
+.btn-branco:hover {
+    transform: scale(1.05);
+    background-color: #f7f7f7;
+}

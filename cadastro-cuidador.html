@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ambrósia - Cadastro Cuidador</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- RESET E GERAL --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .tela-cadastro {
+            display: flex;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* --- LADO ESQUERDO (Formulário) --- */
+        .lado-form {
+            flex: 1.5;
+            background-color: #C1E8D6;
+            padding: 40px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .conteudo-form {
+            max-width: 500px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        h2 {
+            color: #113529;
+            margin-bottom: 20px;
+            margin-top: 30px;
+            font-size: 22px;
+        }
+        h2:first-child { margin-top: 0; }
+
+        .grupo-input {
+            display: flex;
+            align-items: center;
+            background-color: #6C9F8A;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            padding: 5px 15px;
+        }
+
+        .grupo-input i {
+            color: white;
+            font-size: 18px;
+            margin-right: 15px;
+            width: 20px;
+            text-align: center;
+        }
+
+        .grupo-input input {
+            border: none;
+            background: transparent;
+            outline: none;
+            color: white;
+            font-size: 16px;
+            width: 100%;
+            padding: 12px 0;
+        }
+
+        .grupo-input input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* --- LADO DIREITO (Marca e Botões) --- */
+        .lado-brand {
+            flex: 1;
+            background-color: #C1E8D6;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+            text-align: center;
+            border-left: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .imagem-brand {
+            width: 300px; /* Tamanho da Logo */
+            max-width: 90%;
+            height: auto;
+            margin-bottom: 20px;
+        }
+
+        h1.titulo-brand {
+            font-family: 'DM Serif Display', serif;
+            font-size: 48px;
+            color: #113529;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 40px;
+        }
+
+        /* Botão Principal (Cadastrar) */
+        .btn-cadastrar {
+            background-color: #113529;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 12px;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: transform 0.2s, background-color 0.2s;
+            width: 280px; /* Largura fixa para alinhar com o de baixo */
+            margin-bottom: 15px;
+        }
+
+        .btn-cadastrar:hover {
+            transform: scale(1.02);
+            background-color: #0d2920;
+        }
+
+        /* NOVO: Botão Login (Estilo Outline/Borda) */
+        .btn-login-voltar {
+            background-color: transparent; /* Fundo transparente */
+            color: #113529; /* Texto verde */
+            border: 2px solid #113529; /* Borda verde */
+            padding: 12px 40px;
+            border-radius: 12px;
+            font-weight: bold;
+            font-size: 15px;
+            cursor: pointer;
+            text-decoration: none; /* Tira o sublinhado do link */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: all 0.2s;
+            width: 280px;
+        }
+
+        .btn-login-voltar:hover {
+            background-color: #113529; /* Ao passar o mouse, fica verde */
+            color: white; /* Texto fica branco */
+        }
+        
+        .texto-ou {
+            margin: 10px 0;
+            font-size: 12px;
+            font-weight: bold;
+            color: #113529;
+            opacity: 0.7;
+        }
+
+        @media (max-width: 900px) {
+            .tela-cadastro {
+                flex-direction: column-reverse;
+                height: auto;
+                overflow: auto;
+            }
+            .lado-form, .lado-brand {
+                flex: none;
+                width: 100%;
+                padding: 30px 20px;
+            }
+            h1.titulo-brand { font-size: 36px; margin-bottom: 30px; }
+            .imagem-brand { width: 180px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="tela-cadastro">
+        
+        <div class="lado-form">
+            <div class="conteudo-form">
+                
+                <h2>Dados pessoais</h2>
+                
+                <div class="grupo-input">
+                    <i class="fa-solid fa-user"></i>
+                    <input type="text" placeholder="Nome completo">
+                </div>
+
+                <div class="grupo-input">
+                    <i class="fa-solid fa-calendar"></i>
+                    <input type="text" placeholder="Data de nascimento (DD/MM/AAAA)" onfocus="(this.type='date')" onblur="(this.type='text')">
+                </div>
+
+                <div class="grupo-input">
+                    <i class="fa-solid fa-id-card"></i>
+                    <input type="text" placeholder="CPF">
+                </div>
+
+                <div class="grupo-input">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" placeholder="Crie uma senha">
+                </div>
+
+                <h2>Contato</h2>
+
+                <div class="grupo-input">
+                    <i class="fa-solid fa-phone"></i>
+                    <input type="tel" placeholder="Telefone">
+                </div>
+
+                <div class="grupo-input">
+                    <i class="fa-solid fa-envelope"></i>
+                    <input type="email" placeholder="Email">
+                </div>
+
+                <div class="grupo-input">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <input type="text" placeholder="Endereço">
+                </div>
+
+            </div>
+        </div>
+
+        <div class="lado-brand">
+            
+            <img src="ambrosia-logo.png.png" alt="Logo Ambrósia" class="imagem-brand">
+            
+            <h1 class="titulo-brand">Cadastro Cuidador</h1>
+
+            <button class="btn-cadastrar" onclick="alert('Cadastro enviado!')">
+                Finalizar cadastro <i class=></i>
+            </button>
+            
+            <span class="texto-ou"></span>
+
+            <a href="login.html" class="btn-login-voltar">
+                Login
+            </a>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

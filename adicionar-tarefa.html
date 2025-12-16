@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ambrósia - Nova Tarefa</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Montserrat', sans-serif; }
+        
+        body {
+            background-color: #113529; /* Fundo escuro para destacar o modal */
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-tarefa {
+            background-color: white;
+            width: 100%;
+            max-width: 500px;
+            border-radius: 20px;
+            padding: 40px;
+            position: relative;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+        }
+
+        .btn-fechar {
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            font-size: 24px;
+            color: #999;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+        .btn-fechar:hover { color: #113529; }
+
+        h1 {
+            font-family: 'DM Serif Display', serif;
+            color: #113529;
+            margin-bottom: 30px;
+            font-size: 28px;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            color: #113529;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+            background-color: #F9F9F9;
+            font-size: 15px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: #113529;
+            background-color: white;
+        }
+
+        .row {
+            display: flex;
+            gap: 15px;
+        }
+        .row .form-group { flex: 1; }
+
+        .btn-salvar {
+            width: 100%;
+            background-color: #113529;
+            color: white;
+            border: none;
+            padding: 15px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: 0.2s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-salvar:hover {
+            background-color: #0d2920;
+            transform: scale(1.02);
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="modal-tarefa">
+        <a href="tarefas-cuidador.html" class="btn-fechar"><i class="fa-solid fa-xmark"></i></a>
+
+        <h1>Nova Tarefa</h1>
+
+        <form>
+            <div class="form-group">
+                <label>O que precisa ser feito?</label>
+                <input type="text" placeholder="Ex: Medir pressão, Dar banho...">
+            </div>
+
+            <div class="row">
+                <div class="form-group">
+                    <label>Para qual idoso?</label>
+                    <select>
+                        <option>Sr. João</option>
+                        <option>Dona Maria</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Horário</label>
+                    <input type="time">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Categoria</label>
+                <select>
+                    <option value="remedio">Medicação</option>
+                    <option value="higiene">Higiene</option>
+                    <option value="alimentacao">Alimentação</option>
+                    <option value="lazer">Lazer / Exercício</option>
+                    <option value="consulta">Consulta Médica</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Observações (Opcional)</label>
+                <textarea rows="3" placeholder="Ex: Tomar com água, verificar temperatura..."></textarea>
+            </div>
+
+            <button type="button" class="btn-salvar" onclick="window.location.href='tarefas-cuidador.html'">
+                <i class="fa-solid fa-check"></i> Salvar Tarefa
+            </button>
+        </form>
+
+    </div>
+
+</body>
+</html>

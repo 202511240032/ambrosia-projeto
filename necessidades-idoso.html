@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Ambrósia - Lista de Compras</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Montserrat', sans-serif; }
+        body { background-color: #F4F9F6; display: flex; height: 100vh; overflow: hidden; }
+        .sidebar { width: 260px; background-color: #113529; color: white; display: flex; flex-direction: column; padding: 20px; }
+        .menu-links { display: flex; flex-direction: column; gap: 10px; flex: 1; }
+        .menu-item { display: flex; align-items: center; gap: 15px; padding: 15px; text-decoration: none; color: #C1E8D6; border-radius: 10px; transition: 0.3s; font-weight: 500; }
+        .menu-item:hover, .menu-item.ativo { background-color: #2E5748; color: white; }
+        .main-content { flex: 1; padding: 40px; overflow-y: auto; }
+
+        /* LISTA */
+        .shop-item {
+            background: white; padding: 20px; border-radius: 15px;
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 15px; border-left: 5px solid #F59E0B;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        .btn-comprar {
+            background: #113529; color: white; border: none; padding: 8px 20px; border-radius: 20px;
+            cursor: pointer; font-size: 13px; font-weight: bold;
+        }
+        .btn-comprar:hover { background: #2E7D63; }
+        
+        .comprado { opacity: 0.6; border-left-color: #ccc; background: #eee; }
+    </style>
+</head>
+<body>
+
+    <nav class="sidebar">
+        <div style="margin-bottom: 40px; color: white; font-family: 'DM Serif Display'; font-size: 22px;">AMBROSIA</div>
+        <div class="menu-links">
+            <a href="home-idoso.html" class="menu-item"><i class="fa-solid fa-house"></i> Visão Geral</a>
+            <a href="tarefas-idoso.html" class="menu-item"><i class="fa-solid fa-calendar-check"></i> Gerenciar Rotina</a>
+            <a href="relatorios-idoso.html" class="menu-item"><i class="fa-solid fa-chart-pie"></i> Relatórios</a>
+            <a href="necessidades-idoso.html" class="menu-item ativo"><i class="fa-solid fa-basket-shopping"></i> Compras</a>
+            <a href="buscar-cuidadores.html" class="menu-item"><i class="fa-solid fa-magnifying-glass"></i> Encontrar Pro</a>
+            <a href="index.html" class="menu-item" style="margin-top: auto; color: #ff8888;">Sair</a>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <h1 style="color: #113529; font-family: 'DM Serif Display'; margin-bottom: 10px;">Lista de Necessidades</h1>
+        <p style="color: #666; margin-bottom: 30px;">Itens solicitados pelos cuidadores para o bem-estar do Sr. João.</p>
+
+        <div class="shop-item">
+            <div>
+                <h3 style="color: #113529;">Fraldas Geriátricas (G)</h3>
+                <p style="font-size: 12px; color: #888;">Solicitado por Ana (Ontem)</p>
+            </div>
+            <button class="btn-comprar" onclick="this.parentElement.classList.toggle('comprado'); this.innerText = 'Comprado'">
+                Marcar como Comprado
+            </button>
+        </div>
+
+        <div class="shop-item">
+            <div>
+                <h3 style="color: #113529;">Pomada para assaduras</h3>
+                <p style="font-size: 12px; color: #888;">Solicitado por Ana (Hoje)</p>
+            </div>
+            <button class="btn-comprar" onclick="this.parentElement.classList.toggle('comprado'); this.innerText = 'Comprado'">
+                Marcar como Comprado
+            </button>
+        </div>
+    </main>
+</body>
+</html>

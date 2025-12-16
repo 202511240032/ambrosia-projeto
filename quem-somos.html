@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ambrósia - Quem Somos</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- RESET E GERAL --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            width: 100%;
+            display: flex;
+            overflow: hidden; /* Evita barra de rolagem na tela cheia */
+        }
+
+        /* --- LADO ESQUERDO (Texto) --- */
+        .lado-texto {
+            flex: 1; /* Ocupa metade da tela */
+            background-color: #CEEFDE; /* Verde menta claro igual da imagem */
+            padding: 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            color: #113529;
+            overflow-y: auto; /* Permite rolar só o texto se a tela for pequena */
+        }
+
+        .logo-pequena {
+            position: absolute;
+            top: 30px;
+            left: 30px;
+            width: 40px;
+            opacity: 0.5;
+        }
+
+        h1 {
+            font-family: 'DM Serif Display', serif;
+            font-size: 42px;
+            color: #2E7D63; /* Verde médio para o título */
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            font-family: 'DM Serif Display', serif;
+            font-size: 32px;
+            color: #2E7D63;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+
+        p {
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            color: #113529;
+            text-align: justify;
+        }
+
+        /* Botão Página Inicial */
+        .btn-inicio {
+            display: inline-block;
+            background-color: #436E5C; /* Verde escuro acinzentado */
+            color: white;
+            text-decoration: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-weight: bold;
+            text-align: center;
+            width: fit-content;
+            margin-top: 30px;
+            transition: background 0.3s;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .btn-inicio:hover {
+            background-color: #2E5748;
+        }
+
+        /* --- LADO DIREITO (Imagem) --- */
+        .lado-imagem {
+            flex: 1; /* Ocupa a outra metade */
+            background-color: #F0F0F0;
+            position: relative;
+        }
+
+        .img-cheia {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Faz a imagem cobrir todo o espaço sem distorcer */
+            object-position: center;
+        }
+
+        /* Logo no canto da imagem (igual ao seu print) */
+        .logo-canto {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            width: 60px;
+            height: auto;
+        }
+
+        /* --- RESPONSIVIDADE (Celular) --- */
+        @media (max-width: 900px) {
+            body {
+                flex-direction: column-reverse; /* Imagem em cima, texto embaixo */
+                overflow: auto; /* Habilita rolagem na página toda */
+            }
+
+            .lado-imagem {
+                height: 300px; /* Altura fixa para imagem no celular */
+                flex: none;
+            }
+
+            .lado-texto {
+                flex: none;
+                padding: 40px 30px;
+            }
+
+            h1 { font-size: 32px; }
+            h2 { font-size: 24px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="lado-texto">
+        
+        <h1>Quem somos?</h1>
+        
+        <p>
+            O Ambrósia nasceu com o propósito de transformar a forma como cuidamos da população idosa. 
+            Acreditamos que cuidar é um ato de amor, e por isso, desenvolvemos uma solução que une tecnologia, 
+            empatia e simplicidade, permitindo que profissionais de saúde, cuidadores e familiares acompanhem 
+            o bem-estar dos idosos de forma integrada.
+        </p>
+
+        <p>
+            Nosso sistema foi pensado com base em experiências reais, refletindo a humanização no atendimento, 
+            a valorização da história de vida dos idosos e o desejo de garantir mais conforto, autonomia e dignidade. 
+            Inspirado por uma geração que tanto fez por nós, o Ambrósia é um gesto de retribuição.
+        </p>
+
+        <h2>Nosso diferencial</h2>
+
+        <p>
+            Atendimento humanizado, com uma interface simples, intuitiva e inclusiva, valorizando a integração 
+            entre família e profissionais. Alertas inteligentes e lembretes personalizados, com acesso rápido 
+            a informações de saúde.
+        </p>
+        <p style="font-weight: 600; margin-top: 10px;">Construído com Empatia e Propósito.</p>
+
+        <a href="index.html" class="btn-inicio">Página Inicial</a>
+
+    </div>
+
+    <div class="lado-imagem">
+        <img src="ambrosia-logo.png.png" alt="Logo" class="logo-canto">
+        
+        <img src="ilustracao-familia.png.jpeg" alt="Cuidadora e Idosa" class="img-cheia">
+    </div>
+
+</body>
+</html>

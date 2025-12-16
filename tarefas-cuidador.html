@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ambrósia - Minhas Tarefas</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Montserrat', sans-serif; }
+        
+        body {
+            background-color: #F4F9F6;
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* --- SIDEBAR ATUALIZADA --- */
+        .sidebar {
+            width: 250px;
+            background-color: #113529;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .logo-img { width: 40px; }
+        .marca { font-family: 'DM Serif Display', serif; font-size: 22px; }
+
+        .menu-links { display: flex; flex-direction: column; gap: 10px; flex: 1; }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            text-decoration: none;
+            color: #C1E8D6;
+            border-radius: 10px;
+            transition: 0.3s;
+            font-weight: 500;
+        }
+        .menu-item:hover, .menu-item.ativo { background-color: #2E5748; color: white; }
+        .btn-sair { margin-top: auto; color: #FF8888; }
+
+        /* --- CONTEÚDO --- */
+        .main-content {
+            flex: 1;
+            padding: 40px;
+            overflow-y: auto;
+        }
+
+        header {
+            margin-bottom: 30px;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 20px;
+        }
+
+        h1 { color: #113529; font-family: 'DM Serif Display', serif; font-size: 32px; }
+        .data-hoje { color: #666; font-size: 14px; margin-top: 5px;}
+
+        /* LISTA CHECKLIST */
+        .container-tarefas { display: flex; flex-direction: column; gap: 15px; }
+
+        .card-tarefa {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            border-left: 5px solid #8BBDA8;
+            transition: 0.3s;
+        }
+
+        .info-tarefa { display: flex; gap: 15px; align-items: center; width: 100%; }
+        
+        .check-circle {
+            width: 30px;
+            height: 30px;
+            border: 2px solid #8BBDA8;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: transparent;
+            transition: 0.2s;
+            flex-shrink: 0;
+        }
+        
+        .card-tarefa.concluida { background-color: #f0f0f0; border-left-color: #ccc; }
+        .card-tarefa.concluida .check-circle { background-color: #8BBDA8; color: white; }
+        .card-tarefa.concluida .texto-tarefa { text-decoration: line-through; opacity: 0.5; }
+
+        .texto-tarefa h3 { font-size: 16px; color: #113529; margin-bottom: 4px; }
+        .texto-tarefa p { font-size: 13px; color: #888; }
+
+        .tag {
+            font-size: 11px;
+            padding: 4px 10px;
+            border-radius: 10px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+        .tag.remedio { background-color: #FFECEC; color: #D65A5A; }
+        .tag.higiene { background-color: #E8F6F0; color: #2E7D63; }
+
+        @media (max-width: 800px) {
+            body { flex-direction: column; overflow: auto; }
+            .sidebar { width: 100%; padding: 10px 20px; flex-direction: row; justify-content: space-between; }
+            .menu-links { display: none; }
+            .logo-area { border: none; margin: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="sidebar">
+        <div class="logo-area">
+            <img src="ambrosia-logo.png.png" alt="Logo" class="logo-img">
+            <span class="marca">AMBROSIA</span>
+        </div>
+        
+        <div class="menu-links">
+            <a href="home-cuidador.html" class="menu-item"><i class="fa-solid fa-house"></i> Início</a>
+            <a href="tarefas-cuidador.html" class="menu-item ativo"><i class="fa-solid fa-clipboard-check"></i> Tarefas</a>
+            <a href="relatorios-cuidador.html" class="menu-item"><i class="fa-solid fa-chart-pie"></i> Relatórios</a>
+            <a href="necessidades-cuidador.html" class="menu-item"><i class="fa-solid fa-basket-shopping"></i> Necessidades</a>
+            <a href="index.html" class="menu-item btn-sair"><i class="fa-solid fa-right-from-bracket"></i> Sair</a>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <header>
+            <h1>Sua Agenda de Hoje</h1>
+            <p class="data-hoje">Confira as atividades atribuídas pela família.</p>
+        </header>
+
+        <div class="container-tarefas">
+            
+            <div class="card-tarefa">
+                <div class="info-tarefa">
+                    <div class="check-circle" onclick="this.parentElement.parentElement.classList.toggle('concluida')">
+                        <i class="fa-solid fa-check"></i>
+                    </div>
+                    <div class="texto-tarefa">
+                        <h3>Dar medicação (Losartana)</h3>
+                        <p><i class="fa-regular fa-clock"></i> 09:00 - Sr. João</p>
+                    </div>
+                </div>
+                <span class="tag remedio">Medicação</span>
+            </div>
+
+            <div class="card-tarefa">
+                <div class="info-tarefa">
+                    <div class="check-circle" onclick="this.parentElement.parentElement.classList.toggle('concluida')">
+                        <i class="fa-solid fa-check"></i>
+                    </div>
+                    <div class="texto-tarefa">
+                        <h3>Banho e Troca de Roupa</h3>
+                        <p><i class="fa-regular fa-clock"></i> 10:30 - Sr. João</p>
+                    </div>
+                </div>
+                <span class="tag higiene">Higiene</span>
+            </div>
+
+            <div class="card-tarefa concluida">
+                <div class="info-tarefa">
+                    <div class="check-circle" onclick="this.parentElement.parentElement.classList.toggle('concluida')">
+                        <i class="fa-solid fa-check"></i>
+                    </div>
+                    <div class="texto-tarefa">
+                        <h3>Café da manhã</h3>
+                        <p><i class="fa-regular fa-clock"></i> 08:00 - Sr. João</p>
+                    </div>
+                </div>
+                <span class="tag higiene">Alimentação</span>
+            </div>
+
+        </div>
+    </main>
+</body>
+</html>
